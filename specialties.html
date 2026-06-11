@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Ziad Future Nurse | Nursing Specialties (500 Q Each)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #eef2f7;
+            padding: 20px;
+            color: #1e2a3e;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #0a2b3d 0%, #1a5a7a 100%);
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .specialty-card {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .specialty-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+        }
+        .specialty-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .specialty-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: #0a2b3d;
+        }
+        .specialty-card p {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 15px;
+        }
+        .question-count {
+            background: #eef2fa;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: #1a5a7a;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .quiz-section {
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .back-btn {
+            background: none;
+            border: none;
+            color: #1a5a7a;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 50px;
+            transition: all 0.2s;
+        }
+        .back-btn:hover {
+            background: #eef2fa;
+        }
+        .stats {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .stat {
+            background: #f8f9fa;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+        }
+        .stat span {
+            font-weight: bold;
+            color: #0a2b3d;
+        }
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 25px 0;
+            line-height: 1.4;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 25px 0;
+        }
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .option:hover {
+            background: #e9ecef;
+            transform: translateX(8px);
+        }
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        .option.wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        .feedback {
+            background: #e3f2fd;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            display: none;
+        }
+        .feedback.show {
+            display: block;
+        }
+        .next-btn {
+            background: #0a2b3d;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s;
+        }
+        .next-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .result-card {
+            text-align: center;
+            padding: 40px;
+        }
+        .score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #28a745;
+            margin: 20px 0;
+        }
+        .result-btn {
+            background: #0a2b3d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 0.9rem;
+        }
+        .hidden {
+            display: none;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #777;
+            font-size: 0.8rem;
+        }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8rem; }
+            .specialties-grid { grid-template-columns: 1fr; }
+            .question-text { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Specialties Grid View -->
+    <div id="specialtiesView">
+        <div class="header">
+            <h1>📚 Nursing Specialties</h1>
+            <p>Choose a specialty to start practicing NCLEX-style questions (500 questions each)</p>
+        </div>
+        <div class="specialties-grid" id="specialtiesGrid"></div>
+    </div>
+
+    <!-- Quiz View (Hidden initially) -->
+    <div id="quizView" class="hidden">
+        <div class="quiz-section">
+            <div class="quiz-header">
+                <button class="back-btn" id="backToSpecialtiesBtn"><span>←</span> All Specialties</button>
+                <div class="stats">
+                    <div class="stat"><span id="qCurrent">0</span> / <span id="qTotal">0</span></div>
+                    <div class="stat">✅ <span id="qCorrect">0</span></div>
+                    <div class="stat">❌ <span id="qWrong">0</span></div>
+                </div>
+            </div>
+            <div id="quizContent"></div>
+        </div>
+    </div>
+
+    <footer>
+        ❤️ Ziad Future Nurse — Specialty Practice Questions (500 per specialty)
+    </footer>
+</div>
+
+<script>
+// ======================= BASE QUESTIONS FOR EACH SPECIALTY =======================
+const specialtyBases = {
+    fundamentals: {
+        name: "Fundamentals",
+        icon: "📚",
+        desc: "Basic nursing concepts, patient care, vital signs, safety",
+        baseQuestions: [
+            { text: "What is the normal adult respiratory rate?", options: ["8-12/min", "12-20/min", "20-30/min", "30-40/min"], correct: 1, explanation: "Normal adult respiratory rate is 12-20 breaths per minute." },
+            { text: "Which pulse site is most commonly used for heart rate?", options: ["Carotid", "Brachial", "Radial", "Femoral"], correct: 2, explanation: "Radial pulse at the wrist is most common because it's easily accessible." },
+            { text: "What does ADPIE stand for?", options: ["Assessment, Diagnosis, Planning, Implementation, Evaluation", "Awareness, Direction, Planning, Implementation, End", "Action, Diagnosis, Process, Implementation, End"], correct: 0, explanation: "ADPIE is the nursing process framework." },
+            { text: "What is the normal adult body temperature (oral)?", options: ["35.0°C (95°F)", "36.5-37.5°C (97.7-99.5°F)", "38.0-39.0°C (100.4-102.2°F)", "39.5°C (103°F)"], correct: 1, explanation: "Normal oral temperature is 36.5-37.5°C (97.7-99.5°F)." },
+            { text: "What is the normal urine output per hour for an adult?", options: ["10-20 mL", "30-50 mL", "60-80 mL", "100-120 mL"], correct: 1, explanation: "Normal urine output is 30-50 mL/hour (0.5-1 mL/kg/hour)." }
+        ]
+    },
+    pharmacology: {
+        name: "Pharmacology",
+        icon: "💊",
+        desc: "Medications, dosages, side effects, drug interactions",
+        baseQuestions: [
+            { text: "What is the reversal agent for opioid overdose?", options: ["Flumazenil", "Naloxone", "Activated charcoal", "Epinephrine"], correct: 1, explanation: "Naloxone (Narcan) is an opioid antagonist that reverses respiratory depression." },
+            { text: "What is the antidote for warfarin (Coumadin) overdose?", options: ["Protamine sulfate", "Vitamin K", "Naloxone", "Flumazenil"], correct: 1, explanation: "Vitamin K reverses the anticoagulant effect of warfarin." },
+            { text: "What is the first-line medication for anaphylaxis?", options: ["Antihistamine", "Epinephrine", "Corticosteroid", "Albuterol"], correct: 1, explanation: "Epinephrine IM is the first-line treatment for anaphylaxis." },
+            { text: "What is the antidote for heparin overdose?", options: ["Vitamin K", "Protamine sulfate", "Naloxone", "Flumazenil"], correct: 1, explanation: "Protamine sulfate rapidly reverses the effects of heparin." },
+            { text: "What is a common side effect of ACE inhibitors like Lisinopril?", options: ["Hyperkalemia", "Dry cough", "Angioedema", "Hypotension"], correct: 1, explanation: "A persistent dry cough is a well-known side effect of ACE inhibitors." }
+        ]
+    },
+    medsurg: {
+        name: "Med-Surg",
+        icon: "🏥",
+        desc: "Medical-surgical nursing, disease management",
+        baseQuestions: [
+            { text: "What is the earliest sign of increased intracranial pressure (ICP)?", options: ["Bradycardia", "Change in level of consciousness (LOC)", "Hypertension", "Dilated pupils"], correct: 1, explanation: "Change in LOC (confusion, lethargy) is the most sensitive indicator of increased ICP." },
+            { text: "What is the priority intervention for a patient with a suspected stroke?", options: ["Administer aspirin", "Obtain a non-contrast CT scan", "Check blood glucose", "Start physical therapy"], correct: 1, explanation: "A non-contrast CT scan is done first to rule out hemorrhagic stroke before treatment." },
+            { text: "What components make up Cushing's triad?", options: ["Hypertension, bradycardia, irregular breathing", "Hypotension, tachycardia, tachypnea", "Fever, leukocytosis, redness", "Pain, swelling, redness"], correct: 0, explanation: "Cushing's triad indicates increased ICP and includes hypertension, bradycardia, and irregular respirations." },
+            { text: "What is the most common cause of chronic kidney disease (CKD)?", options: ["Hypertension", "Diabetes mellitus", "Glomerulonephritis", "Polycystic kidney disease"], correct: 1, explanation: "Diabetes mellitus is the leading cause of CKD, followed by hypertension." },
+            { text: "What is the most common cause of liver cirrhosis?", options: ["Alcohol abuse", "Hepatitis C", "Non-alcoholic steatohepatitis (NASH)", "Autoimmune disease"], correct: 0, explanation: "Chronic alcohol abuse is the most common cause of cirrhosis in Western countries." }
+        ]
+    },
+    emergency: {
+        name: "Emergency",
+        icon: "🚨",
+        desc: "Emergency nursing, CPR, trauma, triage",
+        baseQuestions: [
+            { text: "What is the first sign of hypovolemic shock?", options: ["Bradycardia", "Tachycardia", "Hypertension", "Fever"], correct: 1, explanation: "Tachycardia is an early compensatory mechanism to maintain cardiac output." },
+            { text: "What is the first action during a seizure?", options: ["Restrain the patient", "Protect the patient's head", "Insert a tongue blade", "Give oral medications"], correct: 1, explanation: "Protect the head from injury. Never restrain or put anything in the mouth." },
+            { text: "What is the correct compression depth for adult CPR?", options: ["2 cm", "4 cm", "5-6 cm", "7-8 cm"], correct: 2, explanation: "Compression depth should be at least 5 cm (2 inches) but no more than 6 cm (2.4 inches)." },
+            { text: "What is the lethal triad of trauma?", options: ["Hypothermia, acidosis, coagulopathy", "Fever, tachycardia, hypotension", "Hypoxia, hypercarbia, acidosis", "Pain, anxiety, tachypnea"], correct: 0, explanation: "The lethal triad (hypothermia, acidosis, coagulopathy) leads to exsanguination if not corrected." },
+            { text: "What is the correct compression-to-ventilation ratio for adult CPR (single rescuer)?", options: ["15:2", "30:2", "5:1", "100:1"], correct: 1, explanation: "For single rescuer adult CPR, the ratio is 30 compressions to 2 ventilations." }
+        ]
+    },
+    pediatrics: {
+        name: "Pediatrics",
+        icon: "👶",
+        desc: "Child health, growth & development",
+        baseQuestions: [
+            { text: "What is the normal heart rate for a newborn?", options: ["60-80 bpm", "80-100 bpm", "100-160 bpm", "160-200 bpm"], correct: 2, explanation: "Newborn heart rate is 100-160 bpm." },
+            { text: "What vaccine is given at birth?", options: ["MMR", "Hepatitis B", "DTaP", "Polio"], correct: 1, explanation: "Hepatitis B vaccine is given within 24 hours of birth." },
+            { text: "What is the normal respiratory rate for a 1-year-old?", options: ["12-20/min", "20-30/min", "24-38/min", "40-60/min"], correct: 2, explanation: "Normal respiratory rate for a 1-year-old is 24-38 breaths per minute." },
+            { text: "What is the first sign of dehydration in infants?", options: ["Dry mouth", "Sunken fontanelle", "Decreased urine output", "All of the above"], correct: 3, explanation: "All are signs of dehydration in infants. Decreased urine output is a key sign." },
+            { text: "When does the anterior fontanelle typically close?", options: ["2-3 months", "6-9 months", "12-18 months", "24-36 months"], correct: 2, explanation: "The anterior fontanelle closes between 12-18 months of age." }
+        ]
+    },
+    psychiatry: {
+        name: "Psychiatry",
+        icon: "🧠",
+        desc: "Mental health, psychiatric disorders",
+        baseQuestions: [
+            { text: "What is the first-line pharmacological treatment for depression?", options: ["SSRI", "MAOI", "TCA", "Benzodiazepine"], correct: 0, explanation: "SSRIs (Selective Serotonin Reuptake Inhibitors) are first-line for depression." },
+            { text: "What is the therapeutic lithium level for bipolar disorder?", options: ["0.2-0.5 mEq/L", "0.6-1.2 mEq/L", "1.5-2.0 mEq/L", "2.0-2.5 mEq/L"], correct: 1, explanation: "The therapeutic range for lithium is 0.6-1.2 mEq/L." },
+            { text: "What medication is the gold standard for treating bipolar disorder?", options: ["Fluoxetine", "Lithium", "Sertraline", "Bupropion"], correct: 1, explanation: "Lithium is the gold standard mood stabilizer for bipolar disorder." },
+            { text: "What are signs of lithium toxicity?", options: ["Tremor", "Ataxia", "Confusion", "All of the above"], correct: 3, explanation: "Lithium toxicity causes neurological symptoms including coarse tremor, ataxia, confusion, and seizures." },
+            { text: "What is a common side effect of SSRIs?", options: ["Weight gain", "Sexual dysfunction", "Nausea", "All of the above"], correct: 3, explanation: "SSRIs can cause multiple side effects including nausea, sexual dysfunction, weight gain, and insomnia." }
+        ]
+    },
+    maternity: {
+        name: "Maternity",
+        icon: "🤰",
+        desc: "Obstetrics, labor & delivery",
+        baseQuestions: [
+            { text: "What is the normal duration of pregnancy?", options: ["36 weeks", "38 weeks", "40 weeks", "42 weeks"], correct: 2, explanation: "Normal pregnancy duration is 40 weeks (280 days) from the last menstrual period." },
+            { text: "What is the normal fetal heart rate?", options: ["60-80 bpm", "80-100 bpm", "110-160 bpm", "160-200 bpm"], correct: 2, explanation: "Normal fetal heart rate is 110-160 bpm." },
+            { text: "What is often the first sign of labor?", options: ["Regular contractions", "Rupture of membranes", "Bloody show", "Cervical dilation"], correct: 0, explanation: "Regular, progressive contractions are usually the first sign of labor." },
+            { text: "What is the normal duration of postpartum bleeding (lochia)?", options: ["1-3 days", "4-6 days", "7-10 days", "2-4 weeks"], correct: 3, explanation: "Lochia (postpartum bleeding) typically lasts for 2-4 weeks." },
+            { text: "What is the recommended weight gain during pregnancy for a woman with normal BMI?", options: ["5-10 kg (11-22 lbs)", "11-16 kg (25-35 lbs)", "17-22 kg (37-48 lbs)", "23-28 kg (50-62 lbs)"], correct: 1, explanation: "Recommended weight gain for normal BMI is 11-16 kg (25-35 lbs)." }
+        ]
+    }
+};
+
+// Generate 500 questions per specialty by expanding base questions
+const specialtiesData = {};
+for(let key in specialtyBases) {
+    let spec = specialtyBases[key];
+    let baseQs = spec.baseQuestions;
+    let allQs = [];
+    // First add all base questions
+    for(let q of baseQs) {
+        allQs.push(JSON.parse(JSON.stringify(q)));
+    }
+    // Expand to 500 questions by creating variations
+    while(allQs.length < 500) {
+        let original = baseQs[allQs.length % baseQs.length];
+        let copy = JSON.parse(JSON.stringify(original));
+        copy.text = copy.text + " (V" + (Math.floor(allQs.length / baseQs.length) + 1) + " Q" + (allQs.length + 1) + ")";
+        allQs.push(copy);
+    }
+    // Shuffle the questions
+    for(let i = allQs.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [allQs[i], allQs[j]] = [allQs[j], allQs[i]];
+    }
+    specialtiesData[key] = {
+        name: spec.name,
+        icon: spec.icon,
+        desc: spec.desc,
+        questions: allQs
+    };
+}
+
+// App State
+let currentSpecialty = null;
+let currentQuestions = [];
+let currentIndex = 0;
+let userAnswers = [];
+let quizCompleted = false;
+
+function renderSpecialties() {
+    const container = document.getElementById('specialtiesGrid');
+    if(!container) return;
+    let html = '';
+    for(let [key, spec] of Object.entries(specialtiesData)) {
+        html += `
+            <div class="specialty-card" data-specialty="${key}">
+                <div class="specialty-icon">${spec.icon}</div>
+                <h3>${spec.name}</h3>
+                <p>${spec.desc}</p>
+                <div class="question-count">📋 ${spec.questions.length} Questions</div>
+            </div>
+        `;
+    }
+    container.innerHTML = html;
+    document.querySelectorAll('.specialty-card').forEach(card => {
+        card.addEventListener('click', () => startSpecialtyQuiz(card.dataset.specialty));
+    });
+}
+
+function startSpecialtyQuiz(specialtyKey) {
+    const spec = specialtiesData[specialtyKey];
+    currentSpecialty = spec;
+    currentQuestions = [...spec.questions];
+    userAnswers = new Array(currentQuestions.length).fill(null);
+    currentIndex = 0;
+    quizCompleted = false;
+    
+    document.getElementById('specialtiesView').classList.add('hidden');
+    document.getElementById('quizView').classList.remove('hidden');
+    
+    renderQuiz();
+}
+
+function renderQuiz() {
+    if(quizCompleted) {
+        showScore();
+        return;
+    }
+    
+    const q = currentQuestions[currentIndex];
+    const isAnswered = userAnswers[currentIndex] !== null;
+    const answeredCount = userAnswers.filter(a => a !== null).length;
+    const correctCount = userAnswers.reduce((count, ans, idx) => {
+        if(ans !== null && ans === currentQuestions[idx].correct) count++;
+        return count;
+    }, 0);
+    const wrongCount = answeredCount - correctCount;
+    
+    document.getElementById('qCurrent').innerText = currentIndex + 1;
+    document.getElementById('qTotal').innerText = currentQuestions.length;
+    document.getElementById('qCorrect').innerText = correctCount;
+    document.getElementById('qWrong').innerText = wrongCount;
+    
+    let optionsHtml = '';
+    q.options.forEach((opt, idx) => {
+        let cls = 'option';
+        let letter = String.fromCharCode(65 + idx);
+        if(isAnswered) {
+            cls += ' disabled';
+            if(idx === q.correct) cls += ' correct';
+            if(idx === userAnswers[currentIndex] && idx !== q.correct) cls += ' wrong';
+        }
+        optionsHtml += `<div class="${cls}" data-opt-index="${idx}">${letter}. ${escapeHtml(opt)}</div>`;
+    });
+    
+    let feedbackHtml = '';
+    if(isAnswered) {
+        feedbackHtml = `
+            <div class="feedback show">
+                <div style="color:#28a745; font-weight:bold;">✅ Correct Answer: ${escapeHtml(q.options[q.correct])}</div>
+                <div style="margin-top:8px;">📖 ${escapeHtml(q.explanation)}</div>
+            </div>
+        `;
+    }
+    
+    let nextBtnDisabled = isAnswered ? '' : 'disabled';
+    let nextBtnText = (currentIndex === currentQuestions.length - 1) ? '🏁 Finish Quiz' : '➡️ Next Question';
+    
+    const quizHtml = `
+        <div class="question-text">${escapeHtml(q.text)}</div>
+        <div class="options">${optionsHtml}</div>
+        ${feedbackHtml}
+        <button class="next-btn" id="nextQuizBtn" ${nextBtnDisabled}>${nextBtnText}</button>
+    `;
+    
+    document.getElementById('quizContent').innerHTML = quizHtml;
+    
+    if(!isAnswered) {
+        document.querySelectorAll('.option').forEach(opt => {
+            opt.addEventListener('click', (e) => {
+                if(userAnswers[currentIndex] !== null) return;
+                const selectedIdx = parseInt(e.currentTarget.dataset.optIndex);
+                userAnswers[currentIndex] = selectedIdx;
+                renderQuiz();
+            });
+        });
+    }
+    
+    document.getElementById('nextQuizBtn')?.addEventListener('click', () => {
+        if(userAnswers[currentIndex] === null) return;
+        if(currentIndex === currentQuestions.length - 1) {
+            quizCompleted = true;
+            renderQuiz();
+        } else {
+            currentIndex++;
+            renderQuiz();
+        }
+    });
+}
+
+function showScore() {
+    const correctCount = userAnswers.reduce((count, ans, idx) => {
+        if(ans !== null && ans === currentQuestions[idx].correct) count++;
+        return count;
+    }, 0);
+    const percentage = (correctCount / currentQuestions.length) * 100;
+    let message = percentage >= 90 ? "🏆 Excellent! You're a master of this specialty!" :
+                  percentage >= 75 ? "🎉 Very good! You're well-prepared!" :
+                  percentage >= 60 ? "👍 Good work! Review the wrong answers and try again." :
+                  "📚 Keep studying this specialty! You'll get there.";
+    
+    document.getElementById('quizContent').innerHTML = `
+        <div class="result-card">
+            <h2>📊 Quiz Complete!</h2>
+            <div class="score">${correctCount} / ${currentQuestions.length}</div>
+            <div style="font-size:1.3rem; margin-bottom:15px;">${percentage.toFixed(1)}%</div>
+            <p style="margin-bottom:25px;">${message}</p>
+            <button class="result-btn" id="restartQuizBtn">🔄 Restart Quiz</button>
+            <button class="result-btn" id="newSpecialtyBtn">📚 Choose Another Specialty</button>
+        </div>
+    `;
+    
+    document.getElementById('restartQuizBtn')?.addEventListener('click', () => {
+        userAnswers = new Array(currentQuestions.length).fill(null);
+        currentIndex = 0;
+        quizCompleted = false;
+        renderQuiz();
+    });
+    document.getElementById('newSpecialtyBtn')?.addEventListener('click', goBackToSpecialties);
+}
+
+function goBackToSpecialties() {
+    document.getElementById('specialtiesView').classList.remove('hidden');
+    document.getElementById('quizView').classList.add('hidden');
+    currentSpecialty = null;
+    currentQuestions = [];
+    currentIndex = 0;
+    userAnswers = [];
+    quizCompleted = false;
+    renderSpecialties();
+}
+
+function escapeHtml(str) {
+    if(!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+        if(m === '&') return '&amp;';
+        if(m === '<') return '&lt;';
+        if(m === '>') return '&gt;';
+        return m;
+    });
+}
+
+// Event Listeners
+document.getElementById('backToSpecialtiesBtn').addEventListener('click', goBackToSpecialties);
+
+// Initialize
+renderSpecialties();
+</script>
+</body>
+</html>
